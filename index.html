@@ -15,8 +15,8 @@
 /* Layout: 白底單欄官網長頁，金萱字體；智慧綠標題、指引黃 CTA、靈性紫品牌、沉穩灰內文；外框標籤呼應品牌規範 */
 :root{
   --bg:#FFFFFF; --paper:#FFFFFF; --ink:#454145; --ink-2:#5E5A5E; --mute:#9A969A;
-  --line:#E6E3DD; --line-strong:#B7727F; --accent:#B7727F; --accent-soft:#f9f4f5;
-  --gold:#E3B98C; --gold-soft:#fbf5ee; --violet:#9C9ACB; --violet-soft:#f3f3f9;
+  --line:#EBE1E4; --line-strong:#B07F7A; --accent:#B07F7A; --accent-soft:#FBF3F4; --hl:#F2D6DA;
+  --gold:#D9A0A8; --gold-soft:#FBF3F4; --violet:#A893AC; --violet-soft:#F6F2F6;
   --n1:#C2635A; --n2:#E0995A; --n3:#E1BD83; --n4:#7FA88A; --n5:#6F93BF; --n6:#5B6AA6; --n7:#A3A5CF; --n8:#E4B7AE; --n9:#F2F0EC; --n9-stroke:#C9C5BD;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
@@ -69,7 +69,7 @@ section{padding-block:clamp(56px,8vw,96px);border-bottom:1px solid var(--line)}
 .hero-steps span{display:inline-flex;align-items:center}
 .hero-steps span+span::before{content:"";width:22px;height:1px;background:var(--line);margin-inline:10px}
 
-.calc{background:var(--paper);border:1.5px solid var(--accent);border-radius:8px;box-shadow:0 10px 30px -18px rgba(183,114,127,0.45);padding:clamp(20px,3vw,32px);display:grid;gap:20px}
+.calc{background:var(--paper);border:1.5px solid var(--accent);border-radius:8px;box-shadow:0 10px 30px -18px rgba(176,127,122,.4);padding:clamp(20px,3vw,32px);display:grid;gap:20px}
 .calc h3{font-size:20px;letter-spacing:.08em}
 .field{display:grid;gap:6px}
 .field label{font-size:12px;letter-spacing:.12em;color:var(--ink-2)}
@@ -137,7 +137,7 @@ select.input option{background:var(--paper);color:var(--ink)}
 .miss-n b{font-family:var(--serif);font-size:44px;font-weight:400;line-height:1}
 .miss-n span{font-size:12px;letter-spacing:.18em;color:var(--mute)}
 .tag{font-size:11.5px;letter-spacing:.12em;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:4px}
-.tag.post{border-color:var(--violet);color:#6d6c8e}
+.tag.post{border-color:var(--violet);color:#776479}
 .swatch{height:4px;width:100%}
 .miss .kw{font-family:var(--serif);font-size:15px}
 .miss p{font-size:14px;color:var(--ink-2)}
@@ -175,7 +175,7 @@ select.input option{background:var(--paper);color:var(--ink)}
 @media (max-width:860px){.works{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.works{grid-template-columns:1fr}}
 .work{display:grid;gap:10px}
-.work .ph{aspect-ratio:4/5;background:#FAF9F6;border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden;max-width:100%}
+.work .ph{aspect-ratio:4/5;background:var(--accent-soft);border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden;max-width:100%}
 .work .ph canvas{width:70%;height:auto;aspect-ratio:1}
 .work .ph .tagline{position:absolute;left:12px;top:12px;font-size:10.5px;letter-spacing:.16em;color:var(--mute)}
 .work .ph .match{position:absolute;right:12px;top:12px}
@@ -242,11 +242,25 @@ textarea.input{resize:vertical;min-height:70px;border:1px solid var(--line);padd
 .btn.line:hover{filter:brightness(.95);background:#06C755}
 .btn.line .line-ic rect{fill:#fff}.btn.line .line-ic path:first-of-type{fill:#06C755}.btn.line .line-ic path:last-of-type{fill:#fff}
 .foot-line{display:flex;align-items:center;gap:10px}
+/* 與預約官網一致的配色 */
+body{background:radial-gradient(1100px 600px at 100% -10%,#FBF3F4,transparent 60%),radial-gradient(900px 500px at -10% 110%,#F6F2F6,transparent 60%),#fff;background-attachment:fixed}
+header.top .brand,header.top .brand .spark,footer .brand,footer .brand .spark{color:var(--accent)}
+mark{background:linear-gradient(transparent 60%,var(--hl) 60%,var(--hl) 92%,transparent 92%)}
+.btn:not(.ghost):not(.line):not(.card){color:#fff}
+.btn:not(.ghost):not(.line):not(.card):hover{background:#C98D96;border-color:#C98D96}
+.pstep .no{color:var(--accent)}
+.badge{color:#fff}
+.st.ok .st-no{color:#fff}
+html{scroll-padding-top:64px}
+.book-bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:6px 16px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.1em;line-height:1.4;white-space:nowrap}
+.book-bar:hover{filter:brightness(.95)}
+.book-bar:focus-visible{outline-color:#fff;outline-offset:-5px}
+.book-bar svg{width:1.15em;height:1.15em;flex:none}
 @media (max-width:760px){header.top .line-btn span{display:none}header.top .line-btn{padding:6px 8px}}
 
 .work .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .work .ph{aspect-ratio:1/1!important}
-.wtag{font-size:11px;font-weight:500;margin-left:8px;padding:1px 8px;border:1px solid var(--violet);color:#6d6c8e;border-radius:4px;vertical-align:2px}
+.wtag{font-size:11px;font-weight:500;margin-left:8px;padding:1px 8px;border:1px solid var(--violet);color:#776479;border-radius:4px;vertical-align:2px}
 .wfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .wfilter button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 16px;font-size:13.5px;letter-spacing:.1em;cursor:pointer;color:var(--ink-2)}
 .wfilter button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
@@ -339,12 +353,14 @@ footer .brand{color:var(--ink)}
 </style>
 
 <header class="top">
+  <!-- 前往預約官網按鈕 -->
+  <a class="book-bar" href="https://winnie960810w-droid.github.io/Versilia._.tarot.Booking/"><span>前往預約占卜/蠟燭</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <div class="wrap">
     <a class="brand" href="#calc"><svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></svg>寧汐🌤️生命靈數水晶 <small>Versilia CRYSTAL</small></a>
     <nav class="menu" aria-label="主選單">
-      <a href="#result">解析｜READING</a>
-      <a href="#missing">缺數｜ENERGY</a>
-      <a href="#crystal">水晶｜CRYSTAL</a>
+      <a href="#result" data-need hidden>解析｜READING</a>
+      <a href="#missing" data-need hidden>缺數｜ENERGY</a>
+      <a href="#crystal" data-need hidden>水晶｜CRYSTAL</a>
       <a href="#works">作品｜WORKS</a>
       <a href="#process">流程｜PROCESS</a>
       <a href="#order">下單｜ORDER</a>
@@ -367,7 +383,7 @@ footer .brand{color:var(--ink)}
       <div class="field">
         <label for="y">國曆生日（先天）</label>
         <div class="date-row">
-          <input class="input num" id="y" inputmode="numeric" maxlength="4" placeholder="1999" aria-label="年" value="1999">
+          <input class="input num" id="y" inputmode="numeric" maxlength="4" placeholder="1999" aria-label="年">
           <select class="input" id="m" aria-label="月"></select>
           <select class="input" id="d" aria-label="日"></select>
         </div>
@@ -386,12 +402,12 @@ footer .brand{color:var(--ink)}
       </div>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">開始計算 →</button>
-      <p class="eyebrow" id="sampleNote" style="letter-spacing:.1em">目前顯示範例：1999 / 03 / 13（含農曆）</p>
+      <p class="eyebrow" id="sampleNote" style="letter-spacing:.1em">選好生日，按下「開始計算」就會看到你的解析</p>
     </form>
   </div>
 </section>
 
-<section id="result">
+<section id="result" hidden>
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><b>Reading</b>｜生命靈數解析</p>
@@ -405,7 +421,7 @@ footer .brand{color:var(--ink)}
   </div>
 </section>
 
-<section id="missing">
+<section id="missing" hidden>
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><b>Missing energy</b>｜缺數分析</p>
@@ -416,7 +432,7 @@ footer .brand{color:var(--ink)}
   </div>
 </section>
 
-<section id="crystal">
+<section id="crystal" hidden>
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow"><b>Energy match</b>｜補齊你的能量</p>
@@ -445,7 +461,7 @@ footer .brand{color:var(--ink)}
     </div>
     <div class="wfilter" id="worksFilter">
       <button type="button" data-f="all" aria-pressed="true">全部</button>
-      <button type="button" data-f="match" aria-pressed="false">適合你</button>
+      <button type="button" data-f="match" data-need hidden aria-pressed="false">適合你</button>
       <button type="button" data-f="pixiu" aria-pressed="false">貔貅款</button>
       <button type="button" data-f="men" aria-pressed="false">男生款</button>
     </div>
@@ -727,7 +743,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function fillSel(sel,max,val,pad){sel.innerHTML="";for(let i=1;i<=max;i++){const o=document.createElement("option");o.value=i;o.textContent=pad?String(i).padStart(2,"0"):i;if(i===val)o.selected=true;sel.appendChild(o);}}
 const dim=(y,m)=>new Date(y,m,0).getDate();
 
-fillSel($("m"),12,3,true); fillSel($("d"),31,13,true);
+fillSel($("m"),12,1,true); fillSel($("d"),31,1,true);
 fillSel($("lm"),12,1,true); fillSel($("ld"),30,1,true);
 function fixDays(){const y=+$("y").value||2000,m=+$("m").value,cur=+$("d").value;fillSel($("d"),dim(y,m),Math.min(cur,dim(y,m)),true);}
 $("m").addEventListener("change",()=>{fixDays();syncLunar();});
@@ -748,7 +764,7 @@ let state={pre:null,post:null,view:"pre",tier:"cp"};
 $("calcForm").addEventListener("submit",e=>{
   e.preventDefault();
   const y=+$("y").value,m=+$("m").value,d=+$("d").value;
-  if(!(y>=1900&&y<=2100)){$("err").textContent="請輸入 1900 到 2100 之間的西元年份，例如 1999。";return;}
+  if(!(y>=1900&&y<=2100)){$("err").textContent="請先輸入西元出生年（4 位數字），例如 1999。";return;}
   $("err").textContent="";
   state.pre=compute(y,m,d,m,d);
   state.post=null;
@@ -817,6 +833,7 @@ function renderSheet(){
 }
 
 function missingUnion(){
+  if(!state.pre)return {pre:[],post:[],all:[]};
   const pre=state.pre.missing, post=state.post?state.post.missing:[];
   const all=[...new Set([...pre,...post])].sort((a,b)=>a-b);
   return {pre,post,all};
@@ -921,7 +938,7 @@ $("pixiuLink").addEventListener("click",()=>{worksFilter="pixiu";worksMore=false
 
 function orderText(){
   const r=state.pre,t=CONFIG.tiers.find(x=>x.id===state.tier),{pre,post,all}=missingUnion();
-  const miss=all.length?all:[r.life];
+  const miss=all.length?all:r?[r.life]:[];
   const L=[
     "【寧汐🌤️生命靈數水晶・訂單】",
     `姓名：${$("oname").value.trim()||"（未填）"}`,
@@ -933,13 +950,15 @@ function orderText(){
     ...($("opixiu").checked?[`加購：貔貅${CONFIG.pixiuPrice?` NT$${CONFIG.pixiuPrice.toLocaleString()}`:"（等寧汐傳款式，挑有緣分的那隻；費用＝尺寸 mm × NT$60）"}`]:[]),
     `合計：NT$${(t.price+($("opixiu").checked?CONFIG.pixiuPrice:0)).toLocaleString()}${$("opixiu").checked&&!CONFIG.pixiuPrice?"＋貔貅另計":""}`,
     "——",
+    ...(r?[
     `西元生日：${r.y}/${String(r.m).padStart(2,"0")}/${String(r.d).padStart(2,"0")}`,
     `✧生命靈數：${r.life}`,
     `✧天賦數：${r.talent.join("、")}｜生日數：${r.bday}｜星座數：${r.star}`,
     `✧先天空缺數：${pre.length?pre.join("、"):"無"}`
+    ]:["西元生日：（還沒計算，請先在最上方輸入生日）"])
   ];
   if(state.post){L.push(`農曆生日：${state.post.y}/${String(state.post.m).padStart(2,"0")}/${String(state.post.d).padStart(2,"0")}`);L.push(`✧後天空缺數：${post.length?post.join("、"):"無"}`);}
-  L.push(`✧建議配色：${miss.map(n=>COLOR[n]).join("、")}`);
+  if(r)L.push(`✧建議配色：${miss.map(n=>COLOR[n]).join("、")}`);
   L.splice(L.indexOf("——"),0,($("opixiu").checked&&!CONFIG.pixiuPrice)?"付款：挑好貔貅、確認總金額後再付款":payMethod==="card"?"付款：信用卡／Apple Pay（附截圖）":"付款：銀行轉帳（後五碼傳 LINE 告知）");
   L.push(`✧喜歡的作品：${picked.length?picked.map(i=>"No."+WORKS[i].code).join("、"):"交給寧汐搭配"}`);
   if($("onote").value.trim())L.push("——","備註："+$("onote").value.trim());
@@ -947,6 +966,11 @@ function orderText(){
 }
 function renderOrder(){$("orderText").textContent=orderText();renderPay();if($("st1")&&$("st1").classList.contains("ok")){$("st1").classList.remove("ok");$("copyBtn").textContent="複製訂單內容";$("toast").textContent="訂單內容有更新，請重新複製一次。";}}
 $("copyBtn").addEventListener("click",()=>{
+  if(!state.pre){
+    $("err").textContent="訂單需要你的生日噢！先輸入生日、按「開始計算」，再回到下單區複製就可以了。";
+    $("calcForm").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    return;
+  }
   const txt=orderText();
   const done=()=>{$("st1").classList.add("ok");$("copyBtn").textContent="✓ 已複製";$("toast").textContent="已複製！接著按 STEP 2 開啟 LINE 貼上送出。";};
   const fallback=()=>{const r=document.createRange();r.selectNodeContents($("orderText"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("toast").textContent="已幫你選取訂單內容，請按「複製」後貼到 LINE。";};
@@ -965,7 +989,7 @@ $("pvPick").addEventListener("click",()=>{const pv=window._pv;togglePick(pv.pick
 function orderTotal(){const t=CONFIG.tiers.find(x=>x.id===state.tier);return t.price+($("opixiu").checked?CONFIG.pixiuPrice:0);}
 function renderPay(){
   const wait=$("opixiu").checked&&!CONFIG.pixiuPrice;
-  $("invHint").textContent=wait?"等挑好貔貅、完成付款後再填寫，寧汐會開立電子發票給你":"付款後填寫表單，寧汐會開立電子發票給你";
+  if($("invHint"))$("invHint").textContent=wait?"等挑好貔貅、完成付款後再填寫，寧汐會開立電子發票給你":"付款後填寫表單，寧汐會開立電子發票給你";
   $("payBox").hidden=wait;$("payWait").hidden=!wait;
   $("payHint").textContent=wait?"先挑一隻跟你有緣分的貔貅":"選信用卡或銀行轉帳，付完再進行下一步";
   const amt="NT$"+orderTotal().toLocaleString();
@@ -995,12 +1019,16 @@ if(!CONFIG.applePay)document.querySelectorAll(".applepay").forEach(e=>e.remove()
  if(!CONFIG.charmCount||!CONFIG.charmImg){document.querySelector("#fCharm .charms").remove();sel.hidden=true;document.querySelector("#fCharm small").textContent="吊飾款式會在 LINE 跟寧汐確認。";}})();
 document.querySelectorAll("img[data-empty]").forEach(e=>e.remove());
 if(!WORKS.length){$("works").hidden=true;document.querySelectorAll('a[href="#works"]').forEach(e=>e.remove());$("pickedBox").closest(".field").hidden=true;}
-function renderAll(){renderStyle();renderPicked();renderSheet();renderMissing();renderCrystals();renderWorks();renderTiers();renderOrder();}
+function renderAll(){
+  const has=!!state.pre;
+  ["result","missing","crystal"].forEach(id=>$(id).hidden=!has);
+  document.querySelectorAll("[data-need]").forEach(e=>e.hidden=!has);
+  renderStyle();renderPicked();
+  if(has){renderSheet();renderMissing();renderCrystals();}
+  renderWorks();renderTiers();renderOrder();
+}
 
-/* 範例：講義的 1999/03/13 */
-state.pre=compute(1999,3,13,3,13);
-syncLunar();
-{const ly=+$("ly").value,lm=+$("lm").value,ld=+$("ld").value; if(ly>=1900&&ly<=2100) state.post=compute(ly,lm,ld,lm,ld);}
+/* 按下「開始計算」後才顯示解析 */
 renderAll();
 document.fonts&&document.fonts.ready.then(()=>{});
 </script>
